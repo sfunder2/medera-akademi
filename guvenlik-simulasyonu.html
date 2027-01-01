@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 Güvenlik Faaliyetleri | Vardiya Simülasyonu</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#173349;background:#e9f0f4}
+*{box-sizing:border-box}body{margin:0}button,select{font:inherit}button{cursor:pointer}
+.shell{max-width:1380px;margin:auto;padding:28px 24px 52px}
+.mast{background:#102b40;color:#fff;border-radius:24px;padding:28px 32px;box-shadow:0 12px 28px #102b401c}
+.eyebrow{letter-spacing:.12em;text-transform:uppercase;color:#a9d5e5;font-size:12px;font-weight:800}
+h1{font-size:clamp(28px,4vw,48px);line-height:1.13;margin:10px 0 12px;max-width:880px}
+.mast p{max-width:900px;color:#d1e5ed;line-height:1.55;margin:0}
+.scope{display:inline-block;margin-top:18px;padding:8px 12px;background:#1d455f;border-radius:10px;font-size:13px;color:#e7f4f6}
+.bar{display:flex;gap:14px;align-items:end;justify-content:space-between;margin:24px 0 18px;flex-wrap:wrap}
+.intro h2,.section h2{margin:0;font-size:22px;color:#15344c}.intro p{max-width:800px;margin:8px 0 0;color:#426176;line-height:1.5}
+.filter{background:#fff;padding:10px 14px;border:1px solid #d3e0e8;border-radius:12px;display:flex;gap:10px;align-items:center;color:#37546a}
+select{border:0;background:#fff;font-weight:700;color:#133951;padding:4px;min-width:135px;outline-color:#c26d12}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.kpi{background:#fff;border:1px solid #d6e3e9;border-radius:16px;padding:15px 17px;min-height:122px}
+.kpi .value{font-size:32px;font-weight:800;color:#123852;line-height:1.1;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+.kpi .label{font-size:13px;color:#526c7e}.kpi .year{font-size:12px;color:#738994;margin-top:6px}
+.section{background:#fff;border:1px solid #d6e3e9;border-radius:20px;padding:22px;margin-top:16px}
+.sectionhead{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:17px}
+.sectionhead small{color:#638092;line-height:1.4}
+.tabs{display:flex;gap:9px;flex-wrap:wrap}.tabs button{border:1px solid #cbdce5;background:#f5f9fb;color:#30536c;border-radius:9px;padding:9px 12px;font-weight:650}
+.tabs button[aria-selected="true"]{background:#1c516d;color:#fff;border-color:#1c516d}
+.main{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(285px,.7fr);gap:18px}
+.scene{background:#f5f9fb;border:1px solid #d9e7ed;border-radius:16px;padding:22px}
+.stamp{font-size:13px;font-weight:800;color:#ba5e08;letter-spacing:.08em}.scene h3{font-size:26px;margin:8px 0 16px;color:#153b54}
+.field{margin:14px 0}.field b{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#456a80;margin-bottom:5px}
+.field p{font-size:15px;line-height:1.58;margin:0;color:#203c4e}
+.field.impact{padding:14px;background:#e4f1ee;border-left:4px solid #1e8176;border-radius:8px}
+.navigation{display:flex;gap:9px;margin-top:20px}.navigation button{border:1px solid #b9cfdc;padding:10px 14px;border-radius:10px;background:#fff;color:#17405b;font-weight:750}
+.navigation .next{background:#1b516d;color:#fff;border-color:#1b516d}.navigation button:disabled{opacity:.45;cursor:default}
+.rail{display:flex;flex-direction:column;gap:14px}
+.route{padding:17px;border-radius:16px;background:#15394f;color:#fff}.route-label{font-size:12px;color:#b5d3e1;margin-bottom:13px}
+.places{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.place{border:1px solid #66869a;padding:9px 10px;border-radius:9px;color:#b9d2e0;font-size:13px;font-weight:700}
+.place.active{background:#f3b35d;color:#1c3444;border-color:#f3b35d}
+.metricbox{background:#fff;border:1px solid #d7e5ec;border-radius:16px;padding:16px}
+.metricbox h3{margin:0 0 4px;font-size:16px;color:#173b54}.metricbox .tiny{color:#648092;font-size:12px;margin:0 0 12px}
+.metricrow{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #e6edf0;padding:9px 0;align-items:baseline}
+.metricrow span{color:#35576b;font-size:13px}.metricrow strong{color:#173b54;font-variant-numeric:tabular-nums;white-space:nowrap}.metricrow small{display:block;color:#80929b;text-align:right;font-size:11px}
+.stepnav{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 17px}.stepnav button{border:1px solid #cbdce5;border-radius:8px;background:#fff;color:#33566e;padding:7px 11px;font-weight:700}
+.stepnav button.active{background:#1b516d;color:#fff;border-color:#1b516d}
+.tablewrap{overflow:auto;border:1px solid #dfe8ed;border-radius:12px;max-height:590px}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:13px}th{position:sticky;top:0;background:#1b516d;color:#fff;text-align:left;z-index:1}td,th{padding:10px 12px;border-bottom:1px solid #e5edf0}td:nth-child(n+2),th:nth-child(n+2){text-align:right;white-space:nowrap}td:first-child{min-width:320px}tr:nth-child(even){background:#f6f9fb}.group td{background:#e6f0f5;color:#184864;font-weight:800}
+.compare{margin:0 0 16px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.col{border-radius:14px;padding:16px;border:1px solid #d9e7ed}.col h3{margin:0 0 8px;font-size:17px}
+.col.routine{background:#e4f1ee;border-top:4px solid #1e8176}.col.incident{background:#fbf1e4;border-top:4px solid #c26d12}
+.field.routinefield{padding:14px;background:#fff;border:1px dashed #1e8176;border-radius:8px}
+@media(max-width:700px){.cols{grid-template-columns:1fr}}
+.foot{margin:20px 2px 0;color:#567182;font-size:13px;line-height:1.55}.foot b{color:#244b62}
+@media(max-width:950px){.kpis{grid-template-columns:repeat(2,1fr)}.main{grid-template-columns:1fr}.places{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.shell{padding:12px 12px 30px}.mast{padding:22px 20px;border-radius:18px}.kpis{gap:8px}.kpi{padding:13px;min-height:113px}.kpi .value{font-size:27px}.section{padding:15px}.scene{padding:16px}.places{grid-template-columns:repeat(2,1fr)}.intro h2{font-size:20px}}
+@media print{.filter,.tabs,.navigation,.stepnav{display:none}.shell{padding:0}.mast,.section{box-shadow:none;break-inside:avoid}.main{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="mast">
+    <div class="eyebrow">DoubleTree by Hilton İstanbul Moda · 2026</div>
+    <h1>Güvenlik yalnızca olay olduğunda devreye girmiyor.</h1>
+    <p>Alarm çalmadan önce de giriş kontrol ediliyor, devriye atılıyor, emanet ve kayıtlar takip ediliyor. 25 faaliyet kaleminin yıllık kayıtlarını örnek bir vardiya üzerinden okuyun. Olaylar ayrı ayrı yaşanmış olabilir; bu akış eğitim amaçlı bir kurgudur.</p>
+    <span class="scope">Kayıt sayısı, tekil olay veya müdahale başarısı ölçüsü değildir.</span>
+  </header>
+  <div class="bar">
+    <div class="intro"><h2>Yıllık görünüm</h2><p>Alarm, devriye, giriş kontrolü, misafir desteği ve kayıt takibi aynı güvenlik işinin farklı parçalarıdır.</p></div>
+    <label class="filter" for="period">Görüntülenen dönem <select id="period" aria-label="Görüntülenen dönemi seçin"><option value="year">2026 geneli</option></select></label>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <section class="section compare" aria-label="Rutin görevler ve olay anı">
+    <div class="sectionhead"><h2>Olay beklemeden, olay anında</h2><small id="compareNote"></small></div>
+    <div class="cols">
+      <div class="col routine"><h3>Olay beklemeden süren işler</h3><div id="routineRows"></div></div>
+      <div class="col incident"><h3>Alarm veya olay anında</h3><div id="incidentRows"></div></div>
+    </div>
+  </section>
+  <section class="section" aria-label="Vardiya simülasyonu ve tüm faaliyetler">
+    <div class="sectionhead"><h2>Örnek vardiya simülasyonu</h2><div class="tabs" role="tablist"><button id="tabScene" role="tab" aria-selected="true" aria-controls="sceneView">Vardiya akışı</button><button id="tabData" role="tab" aria-selected="false" aria-controls="dataView">25 faaliyet kalemi</button></div></div>
+    <div id="sceneView" role="tabpanel">
+      <div class="stepnav" id="stepnav" aria-label="Simülasyon adımları"></div>
+      <div class="main">
+        <article class="scene" aria-live="polite"><div class="stamp" id="stamp"></div><h3 id="sceneTitle"></h3>
+          <div class="field"><b>Durum</b><p id="notice"></p></div>
+          <div class="field"><b>Güvenlik görevi</b><p id="action"></p></div>
+          <div class="field routinefield"><b>Olay olmasa da</b><p id="routine"></p></div>
+          <div class="field impact"><b>Güvenliğin katkısı</b><p id="effect"></p></div>
+          <div class="navigation"><button id="back" type="button">Önceki</button><button class="next" id="next" type="button">Sonraki</button></div>
+        </article>
+        <aside class="rail"><div class="route"><div class="route-label">Simülasyondaki görev alanı</div><div class="places" id="places"></div></div><div class="metricbox"><h3 id="metricTitle"></h3><p class="tiny">Seçilen adımla ilgili faaliyet kayıtları</p><div id="metricRows"></div></div></aside>
+      </div>
+    </div>
+    <div id="dataView" role="tabpanel" hidden><div class="tablewrap"><table><thead><tr><th>Faaliyet</th><th id="chosenHeading">2026 toplam</th><th>İlk 6 ay</th><th>Son 6 ay</th><th>X ay</th></tr></thead><tbody id="allRows"></tbody></table></div></div>
+  </section>
+  <p class="foot"><b>Kaynak:</b> 1 Ocak 2027’de paylaşılan iki 2026 Excel ekran fotoğrafından oluşturulan karşılaştırma cetveli. <b>X</b> kaynakta sayı yerine bulunan işarettir; sıfır olarak yorumlanmaz ve sayısal toplamların dışında kalır. Ayrı faaliyet kalemleri birbirleriyle toplanmaz. Müdahale akışı gerçek bir olay raporu değildir.</p>
+</main>
+<script>
+const data={"items": [{"name": "Kayıp ve buluntu eşyalar", "category": "Misafir, eşya ve olay kayıtları", "months": [15, 14, 8, 20, 12, 19, 14, 14, 13, 15, 12, 19], "first": 88, "second": 87, "year": 175, "xMonths": 0}, {"name": "Misafire teslim edilen buluntu eşyalar", "category": "Misafir, eşya ve olay kayıtları", "months": [3, 3, 4, 6, 5, 6, 4, 4, 6, 4, 4, 10], "first": 27, "second": 32, "year": 59, "xMonths": 0}, {"name": "Misafir odası kasa açma", "category": "Misafir, eşya ve olay kayıtları", "months": [9, 10, 9, 11, 14, 11, 13, 18, 11, 9, 10, 9], "first": 64, "second": 70, "year": 134, "xMonths": 0}, {"name": "C-out oda kasa açma", "category": "Misafir, eşya ve olay kayıtları", "months": [16, 6, 8, 11, 24, 12, 14, 16, 15, 7, 10, 9], "first": 77, "second": 71, "year": 148, "xMonths": 0}, {"name": "Gelen kayıp eşya ihbarı", "category": "Misafir, eşya ve olay kayıtları", "months": [1, "X", "X", "X", "X", "X", "X", "X", 3, 1, "X", 4], "first": 1, "second": 8, "year": 9, "xMonths": 8}, {"name": "Gelen kayıp eşyalardan bulunanlar", "category": "Misafir, eşya ve olay kayıtları", "months": ["X", "X", "X", "X", "X", "X", "X", "X", 2, "X", "X", "X"], "first": "X", "second": 2, "year": 2, "xMonths": 11}, {"name": "Oda kapısı açma", "category": "Misafir, eşya ve olay kayıtları", "months": [8, 7, 8, 13, 8, 12, 11, 10, 12, 12, 15, 10], "first": 56, "second": 70, "year": 126, "xMonths": 0}, {"name": "Misafir odasında açıkta bulunan değerli eşya", "category": "Misafir, eşya ve olay kayıtları", "months": ["X", "X", "X", 1, "X", "X", "X", "X", "X", 1, "X", "X"], "first": 1, "second": 1, "year": 2, "xMonths": 10}, {"name": "Tesellüm depo açma", "category": "Misafir, eşya ve olay kayıtları", "months": [1, 1, 2, 2, 1, 1, "X", 1, 1, 2, "X", 2], "first": 8, "second": 6, "year": 14, "xMonths": 2}, {"name": "Adli olaylar", "category": "Misafir, eşya ve olay kayıtları", "months": [2, 4, 3, 3, "X", 5, "X", 1, 2, 3, "X", "X"], "first": 17, "second": 6, "year": 23, "xMonths": 4}, {"name": "Misafir ile ilgili yaşanan olaylar (Tartışma ve Şikayet)", "category": "Misafir, eşya ve olay kayıtları", "months": [3, 3, 5, 4, 9, 4, 2, 2, 4, 1, 7, 6], "first": 28, "second": 22, "year": 50, "xMonths": 0}, {"name": "Otele gelen ambulans", "category": "Misafir, eşya ve olay kayıtları", "months": [1, 1, 1, "X", "X", 3, 1, "X", "X", "X", 2, 1], "first": 6, "second": 4, "year": 10, "xMonths": 5}, {"name": "Kamera izleme talepleri", "category": "Alarm, iş kazası ve operasyon kayıtları", "months": [7, 4, 2, 5, 5, 2, 7, 7, 9, 8, 4, 3], "first": 25, "second": 38, "year": 63, "xMonths": 0}, {"name": "Yangın alarmı", "category": "Alarm, iş kazası ve operasyon kayıtları", "months": [6, 16, 21, 22, 20, 14, 14, 30, 27, 55, 49, 13], "first": 99, "second": 188, "year": 287, "xMonths": 0}, {"name": "Su bastı alarmı", "category": "Alarm, iş kazası ve operasyon kayıtları", "months": [2, 1, 2, "X", 3, 5, 2, 3, 4, 4, 4, 2], "first": 13, "second": 19, "year": 32, "xMonths": 1}, {"name": "Panik buton alarmı", "category": "Alarm, iş kazası ve operasyon kayıtları", "months": ["X", "X", "X", "X", "X", "X", "X", "X", "X", 11, 2, 6], "first": "X", "second": 19, "year": 19, "xMonths": 9}, {"name": "Gaz dedektör alarmı", "category": "Alarm, iş kazası ve operasyon kayıtları", "months": ["X", "X", "X", "X", "X", "X", "X", "X", "X", 2, 3, 3], "first": "X", "second": 8, "year": 8, "xMonths": 9}, {"name": "İş kazası", "category": "Alarm, iş kazası ve operasyon kayıtları", "months": [5, 2, 5, 2, 3, 1, 3, 2, 3, 3, 2, 3], "first": 18, "second": 16, "year": 34, "xMonths": 0}, {"name": "Çalışmaya gelen firmalar", "category": "Alarm, iş kazası ve operasyon kayıtları", "months": [243, 216, 217, 226, 254, 260, 259, 299, 312, 290, 255, 302], "first": 1416, "second": 1717, "year": 3133, "xMonths": 0}, {"name": "Atılan devriyelerde tespit edilen aksaklıklar", "category": "Alarm, iş kazası ve operasyon kayıtları", "months": [256, 160, 167, 233, 207, 156, 202, 157, 171, 242, 238, 277], "first": 1179, "second": 1287, "year": 2466, "xMonths": 0}, {"name": "Gece otelde kalan misafir araçları", "category": "Alarm, iş kazası ve operasyon kayıtları", "months": [433, 379, 496, 507, 551, 534, 479, 493, 335, 428, 433, 456], "first": 2900, "second": 2624, "year": 5524, "xMonths": 0}, {"name": "Class firması gelen extra personel", "category": "Alarm, iş kazası ve operasyon kayıtları", "months": [5, 28, 1, 41, 58, 127, 34, 87, 112, 43, 111, 80], "first": 260, "second": 467, "year": 727, "xMonths": 0}, {"name": "İmha edilen ağzı açık alkollü içecekler", "category": "Alarm, iş kazası ve operasyon kayıtları", "months": [17, 21, 9, 17, 10, 3, 10, 4, "X", 12, 1, "X"], "first": 77, "second": 27, "year": 104, "xMonths": 2}, {"name": "İmha edilen ağzı kapalı alkollü içecekler", "category": "Alarm, iş kazası ve operasyon kayıtları", "months": ["X", "X", "X", "X", "X", 124, "X", "X", "X", "X", "X", 30], "first": 124, "second": 30, "year": 154, "xMonths": 10}, {"name": "Sigorta hasar bildirimleri", "category": "Alarm, iş kazası ve operasyon kayıtları", "months": [8, 1, "X", "X", "X", "X", 2, "X", "X", "X", "X", "X"], "first": 9, "second": 2, "year": 11, "xMonths": 9}], "scenes": [{"stage": "01", "place": "Giriş ve devriye", "node": "Giriş", "notice": "Örnek vardiya: Çalışma için dış firma ve ek personel gelir. Otoparkta misafir araçları vardır; devriyede bir aksaklık saptanır.", "action": "Giriş yetkisini ve çalışma bilgisini doğrula. Alan ve araç hareketlerini kayda al. Devriye tespitini ilgili yönetici ve teknik birime aktar; takibini vardiya devrine ekle.", "effect": "Kimlerin tesiste olduğu ve hangi aksaklığın kime iletildiği izlenebilir.", "metrics": ["Çalışmaya gelen firmalar", "Class firması gelen extra personel", "Gece otelde kalan misafir araçları", "Atılan devriyelerde tespit edilen aksaklıklar"], "routine": "Giriş kayıtları tutulur, araç hareketleri izlenir ve planlı devriyeler sürdürülür."}, {"stage": "02", "place": "Buluntu eşya", "node": "Misafir", "notice": "Örnek vardiya: Bir misafir kayıp eşya ihbarı verir. Ayrı bir işlemde bulunan eşya ve odada açıkta görülen değerli eşya bildirilir.", "action": "Eşyanın tanımını, bulunduğu yeri ve teslim zincirini kaydet. Tesellüm deposu açılışını yetkili kayıtla yap. Misafire teslimi teyit ederek belgele.", "effect": "Misafir hakkı, teslim sorumluluğu ve olayın zaman çizelgesi korunur.", "metrics": ["Kayıp ve buluntu eşyalar", "Misafire teslim edilen buluntu eşyalar", "Gelen kayıp eşya ihbarı", "Gelen kayıp eşyalardan bulunanlar", "Misafir odasında açıkta bulunan değerli eşya", "Tesellüm depo açma"], "routine": "Buluntu eşyaların kaydı ve teslim zinciri, sahibi aranmasa da takip edilir."}, {"stage": "03", "place": "Oda erişimi", "node": "Odalar", "notice": "Örnek vardiya: Oda kapısı ve kasa açma talepleri gelir; çıkış yapılmış oda kasası için de ayrı bir talep vardır.", "action": "Talebin oda durumunu ve yetkisini resepsiyonla teyit et. Açılış işlemini kurum prosedürüne uygun kayıt ve görevli eşliğinde yürüt.", "effect": "Misafir eşyası ve oda erişimi üzerinde hesap verilebilir işlem kaydı oluşur.", "metrics": ["Misafir odası kasa açma", "C-out oda kasa açma", "Oda kapısı açma"], "routine": "Oda erişimi yalnızca teyit edilmiş yetkiyle ve kayıt altında sağlanır."}, {"stage": "04", "place": "Sistem alarmı", "node": "Alarm", "notice": "Örnek vardiya: Yangın, su basması, panik butonu veya gaz dedektörü uyarısı ekrana düşer. Bunlar ayrı olası alarm senaryolarıdır.", "action": "Alarm konumunu ve türünü doğrula. Güvenli mesafeden durumu değerlendir, ilgili ekibi sevk et, acil durum prosedürünü başlat ve gerektiğinde 112 ile koordinasyon kur.", "effect": "Uyarı kısa sürede doğru yere yönlendirilir; insanların güvenliği ve müdahale sırası öncelik kazanır.", "metrics": ["Yangın alarmı", "Su bastı alarmı", "Panik buton alarmı", "Gaz dedektör alarmı"], "routine": "Alarm ekranı izlenir; ekibin kime, nasıl haber vereceği vardiya başında bellidir."}, {"stage": "05", "place": "İnsan güvenliği", "node": "Destek", "notice": "Örnek vardiya: Bir iş kazası veya sağlık çağrısı ile misafirler arasında tartışma ya da adli nitelikte bildirim gelebilir. Her biri ayrı süreçtir.", "action": "Önce can güvenliğini sağla. Sağlık ekibi ve nöbetçi yöneticiye haber ver, alanın düzenini koru, olayı zaman ve görevli bilgisiyle kaydet. Adli süreçte yetkili birimle koordinasyon kur.", "effect": "Müdahale, olay kaydı ve yetkili birimlere devir aynı çizgide ilerler.", "metrics": ["İş kazası", "Otele gelen ambulans", "Misafir ile ilgili yaşanan olaylar (Tartışma ve Şikayet)", "Adli olaylar"], "routine": "Devriyede güvensiz durumlar aranır ve kazaya dönüşmeden ilgili birime bildirilir."}, {"stage": "06", "place": "Görüntü ve hasar kaydı", "node": "Kayıt", "notice": "Örnek vardiya: Bir olay için kamera inceleme talebi ve ayrı bir hasar bildirimi ulaşır.", "action": "Talebin yetkisini ve kapsamını kayda geçir. İlgili zaman aralığını kurum prosedürüne göre incele ve kayıt bütünlüğünü koru. Hasarı ilgili birime tutanakla bildir.", "effect": "Görüntü, olay ve hasar kayıtları gerektiğinde denetlenebilir şekilde ilişkilendirilir.", "metrics": ["Kamera izleme talepleri", "Sigorta hasar bildirimleri"], "routine": "Kayıtlar, sonradan incelenebilecek şekilde düzenli ve yetkiye bağlı tutulur."}, {"stage": "07", "place": "İmha ve vardiya devri", "node": "Devir", "notice": "Örnek vardiya: Açık ve kapalı alkollü içeceklerin imha kayıtları ile açık kalan aksiyonlar devredilir.", "action": "İmhayı ilgili birim ve tutanak kayıtlarıyla ilişkilendir. Açık alarm, devriye aksaklığı, misafir talebi ve takip sorumlusunu yeni vardiyaya aktar.", "effect": "Olayın sonuçlandırılması ve takip sorumluluğu vardiya değişiminde kaybolmaz.", "metrics": ["İmha edilen ağzı açık alkollü içecekler", "İmha edilen ağzı kapalı alkollü içecekler"], "routine": "Olaysız geçen vardiyada da açık işler ve takip sorumluları yazılı devredilir."}]};
+const monthNames=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const lookup=Object.fromEntries(data.items.map(x=>[x.name,x]));
+const period=document.getElementById('period');
+monthNames.forEach((m,i)=>{const opt=document.createElement('option');opt.value=String(i);opt.textContent=m;period.append(opt)});
+let active=0;
+const number=v=>typeof v==='number'?new Intl.NumberFormat('tr-TR').format(v):v;
+const value=item=>period.value==='year'?item.year:item.months[Number(period.value)];
+const node=document.getElementById.bind(document);
+function make(tag,className,txt){let e=document.createElement(tag);if(className)e.className=className;if(txt!==undefined)e.textContent=txt;return e}
+function renderKpis(){const area=node('kpis');area.replaceChildren();for(const key of ['Yangın alarmı','Atılan devriyelerde tespit edilen aksaklıklar','Çalışmaya gelen firmalar','İş kazası']){const item=lookup[key], card=make('div','kpi');card.append(make('div','label',key),make('div','value',number(value(item))),make('div','year',period.value==='year'?'2026 sayısal toplam':`2026 toplamı: ${number(item.year)}`));area.append(card)}}
+const routineItems=['Gece otelde kalan misafir araçları','Çalışmaya gelen firmalar','Atılan devriyelerde tespit edilen aksaklıklar','Class firması gelen extra personel'];
+const incidentItems=['Yangın alarmı','İş kazası','Adli olaylar','Otele gelen ambulans'];
+const yearDays=365,monthDays=[31,28,31,30,31,30,31,31,30,31,30,31];
+function renderCompare(){const days=period.value==='year'?yearDays:monthDays[Number(period.value)];node('compareNote').textContent=(period.value==='year'?'2026 geneli':`${monthNames[Number(period.value)]} 2026`)+' · günlük ortalama = kayıt ÷ takvim günü';for(const [id,names,daily] of [['routineRows',routineItems,true],['incidentRows',incidentItems,false]]){const area=node(id);area.replaceChildren();for(const name of names){const v=value(lookup[name]),row=make('div','metricrow'),amount=make('div');amount.append(make('strong','',number(v)));if(daily&&typeof v==='number')amount.append(make('small','',`günde ort. ${(v/days).toLocaleString('tr-TR',{maximumFractionDigits:1})}`));row.append(make('span','',name),amount);area.append(row)}}}
+function renderSteps(){const container=node('stepnav');container.replaceChildren();data.scenes.forEach((scene,i)=>{const b=make('button',i===active?'active':'',`${scene.stage} ${scene.place}`);b.type='button';b.setAttribute('aria-current',i===active?'step':'false');b.onclick=()=>{active=i;renderScene()};container.append(b)})}
+function renderScene(){renderSteps();const scene=data.scenes[active];node('stamp').textContent=`ADIM ${scene.stage} / ${String(data.scenes.length).padStart(2,'0')}`;node('sceneTitle').textContent=scene.place;node('notice').textContent=scene.notice;node('action').textContent=scene.action;node('routine').textContent=scene.routine;node('effect').textContent=scene.effect;node('back').disabled=active===0;node('next').disabled=active===data.scenes.length-1;node('next').textContent=active===data.scenes.length-2?'Son adıma geç':'Sonraki';node('places').replaceChildren(...['Giriş','Misafir','Odalar','Alarm','Destek','Kayıt','Devir'].map(name=>make('div','place'+(name===scene.node?' active':''),name)));node('metricTitle').textContent=period.value==='year'?'2026 sayısal toplamları':`${monthNames[Number(period.value)]} kayıtları`;const rows=node('metricRows');rows.replaceChildren();scene.metrics.forEach(name=>{const item=lookup[name],row=make('div','metricrow'),label=make('span','',name),amount=make('div');amount.append(make('strong','',number(value(item))));if(period.value!=='year')amount.append(make('small','',`Yıl: ${number(item.year)}`));row.append(label,amount);rows.append(row)})}
+function renderData(){const body=node('allRows');body.replaceChildren();node('chosenHeading').textContent=period.value==='year'?'2026 toplam':monthNames[Number(period.value)];let previous='';data.items.forEach(item=>{if(item.category!==previous){previous=item.category;const group=make('tr','group'),cell=make('td','',previous);cell.colSpan=5;group.append(cell);body.append(group)}const row=make('tr');[item.name,number(value(item)),number(item.first),number(item.second),number(item.xMonths)].forEach(t=>row.append(make('td','',t)));body.append(row)})}
+function render(){renderKpis();renderCompare();renderScene();renderData()}
+period.onchange=render;
+node('back').onclick=()=>{if(active>0){active--;renderScene()}};
+node('next').onclick=()=>{if(active<data.scenes.length-1){active++;renderScene()}};
+node('tabScene').onclick=()=>setTab(false);
+node('tabData').onclick=()=>setTab(true);
+function setTab(showData){node('dataView').hidden=!showData;node('sceneView').hidden=showData;node('tabData').setAttribute('aria-selected',String(showData));node('tabScene').setAttribute('aria-selected',String(!showData))}
+render();
+</script>
+</body></html>
